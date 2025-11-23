@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mahadev Fabric Care</title>
+<style>
+  :root{
+    --bg:#FFEB3B; /* yellow */
+    --fg:#000; /* black */
+    --accent:#222;
+    --card: rgba(0,0,0,0.05);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:var(--bg);
+    color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  header{
+    padding:24px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:2px solid rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+    background:linear-gradient(0deg, rgba(255,235,59,0.95), rgba(255,235,59,0.95));
+    z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    display:grid;place-items:center;font-weight:800;
+    background:linear-gradient(135deg,#000,#222);
+    color:var(--bg);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    font-size:18px;
+  }
+  nav a{margin:0 6px;text-decoration:none;color:var(--fg);font-weight:600}
+  main{padding:28px 32px;}
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:24px;
+    align-items:start;
+  }
+  .card{
+    background:transparent;
+    padding:20px;
+    border-radius:14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+  h1{
+    margin:0 0 8px 0;
+    font-size:34px;
+    line-height:1.02;
+    letter-spacing:-0.5px;
+  }
+  p.lead{margin:0 0 16px 0;font-size:16px;opacity:0.95}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;
+    background:#000;color:var(--bg);display:inline-block;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  }
+  .ghost{background:transparent;border:2px solid #000;color:#000;padding:8px 12px}
+  /* Animated headline text */
+  .headline-anim{display:inline-block;overflow:hidden;vertical-align:bottom}
+  .headline-anim span{
+    display:inline-block;
+    transform:translateY(100%);
+    animation: slideUp 1s forwards;
+  }
+  .headline-anim span:nth-child(1){animation-delay:0.05s}
+  .headline-anim span:nth-child(2){animation-delay:0.15s}
+  .headline-anim span:nth-child(3){animation-delay:0.25s}
+  .headline-anim span:nth-child(4){animation-delay:0.35s}
+  @keyframes slideUp{
+    to{transform:translateY(0%);opacity:1}
+  }
+
+  /* services list */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;margin-top:18px;
+  }
+  .service{
+    background:var(--card);padding:12px;border-radius:10px;cursor:pointer;
+    transition:transform .22s ease, box-shadow .22s;
+  }
+  .service:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.09)}
+
+  /* corner rotating services decorative */
+  .corner-deco{
+    position:fixed;right:12px;bottom:12px;width:160px;height:120px;
+    display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;
+    background:rgba(0,0,0,0.06);backdrop-filter:blur(4px);z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  }
+  .deco-item{font-weight:700;opacity:0;transform:translateX(8px);transition:all .4s ease}
+
+  /* reviews */
+  .reviews {margin-top:24px}
+  .review-card{background:rgba(0,0,0,0.03);padding:12px;border-radius:10px;margin-bottom:10px}
+
+  /* layout for right column */
+  .right-col{position:relative}
+  .whatsapp-float{
+    position:fixed;left:18px;bottom:18px;background:#25D366;color:white;padding:12px;border-radius:50%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.14);z-index:80;text-decoration:none;display:grid;place-items:center;
+    font-weight:800;
+  }
+  .quote-btn{
+    position:fixed;left:18px;bottom:88px;background:#000;color:var(--bg);padding:12px 14px;border-radius:12px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);text-decoration:none;font-weight:800;z-index:80;
+  }
+
+  /* modal */
+  .modal{
+    position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,0.4);z-index:100;
+  }
+  .modal.show{display:grid}
+  .modal .modal-card{background:var(--bg);padding:20px;border-radius:12px;width:min(760px,96%);box-shadow:0 20px 50px rgba(0,0,0,0.25)}
+  .close{float:right;cursor:pointer;padding:6px;border-radius:8px}
+  .label{font-weight:700;margin-bottom:6px;display:block}
+
+  footer{padding:20px 32px;border-top:1px solid rgba(0,0,0,0.06);margin-top:32px}
+
+  /* responsive */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .corner-deco{right:8px;bottom:72px}
+    nav{display:none}
+  }
+  /* small form styles */
+  input,textarea,select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);margin-bottom:8px}
+  label{font-weight:600}
+  .tiny{font-size:13px;opacity:0.9}
+  .account-panel{background:rgba(0,0,0,0.02);padding:12px;border-radius:10px}
+  .reports{margin-top:10px}
+  .star{color:gold;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">MFC</div>
+    <div>
+      <div style="font-weight:900">Mahadev Fabric Care</div>
+      <div class="tiny">Sofa • Carpet • Curtain • Coatings</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#book">Book</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="card">
+      <h1>
+        <span class="headline-anim">
+          <span>Revive your fabrics,</span>
+          <span>Restore their shine,</span>
+          <span>Trust Mahadev.</span>
+          <span>We care for every thread.</span>
+        </span>
+      </h1>
+      <p class="lead">Premium, reliable, and eco-friendly fabric care — serving your home and office. Fast bookings • Professional team • Safe products.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap" class="cta">
+        <a class="btn" href="#book">Book a Service</a>
+        <a class="ghost btn" id="openQuote">Request a Quote</a>
+        <a class="btn" href="#services">Our Services</a>
+      </div>
+
+      <div class="services-grid" style="margin-top:18px">
+        <div class="service" data-service="Sofa Cleaning">Sofa Cleaning</div>
+        <div class="service" data-service="Carpet Cleaning">Carpet Cleaning</div>
+        <div class="service" data-service="Nano Coating">Nano Coating</div>
+        <div class="service" data-service="Glass Coating">Glass Coating</div>
+        <div class="service" data-service="Curtain Cleaning">Curtain Cleaning</div>
+        <div class="service" data-service="Steam Curtain Cleaning">Steam Curtain Cleaning</div>
+      </div>
+    </div>
+
+    <aside class="right-col">
+      <div class="card account-panel">
+        <h3 style="margin-top:0">Customer Account</h3>
+        <div id="accountArea">
+          <div id="authForms">
+            <div>
+              <label>Email</label>
+              <input id="regEmail" placeholder="your email" />
+              <label>Password</label>
+              <input id="regPass" type="password" placeholder="password" />
+              <button class="btn" id="registerBtn">Create Account</button>
+            </div>
+            <hr/>
+            <div>
+              <label>Login</label>
+              <input id="loginEmail" placeholder="email" />
+              <input id="loginPass" type="password" placeholder="password" />
+              <button class="ghost btn" id="loginBtn">Login</button>
+            </div>
+          </div>
+
+          <div id="dashboard" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong id="uEmail"></strong></div>
+              <button class="ghost btn" id="logoutBtn">Logout</button>
+            </div>
+            <div class="reports">
+              <h4>Your Work Reports</h4>
+              <div id="userReports">No reports yet. Book a service to create reports.</div>
+            </div>
+            <div class="amount" style="margin-top:8px">
+              <h4>Amount</h4>
+              <div id="userAmount">₹0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <h4>Contact</h4>
+        <div><strong>WhatsApp:</strong> 9820399529 (only WhatsApp)</div>
+        <div><strong>Email for quotes:</strong> <a href="mailto:mahadevfabriccare@gmail.com">mahadevfabriccare@gmail.com</a></div>
+        <div style="margin-top:8px" class="tiny">YouTube: <a href="https://youtu.be/qaJcGdw4wcM?si=cyL_ldBYyXHlffAU" target="_blank">Our Channel</a></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="services" style="margin-top:28px">
+    <h2>Services</h2>
+    <div class="services-grid" id="servicesList">
+      <!-- duplicate of above for clarity -->
+      <div class="service" data-service="Sofa Cleaning">Sofa Cleaning</div>
+      <div class="service" data-service="Carpet Cleaning">Carpet Cleaning</div>
+      <div class="service" data-service="Nano Coating">Nano Coating</div>
+      <div class="service" data-service="Glass Coating">Glass Coating</div>
+      <div class="service" data-service="Curtain Cleaning">Curtain Cleaning</div>
+      <div class="service" data-service="Steam Curtain Cleaning">Steam Curtain Cleaning</div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <h2>Reviews</h2>
+    <div id="reviewsContainer"></div>
+
+    <div style="margin-top:12px;max-width:720px">
+      <h4>Leave a Review</h4>
+      <label>Name</label>
+      <input id="revName" />
+      <label>Review</label>
+      <textarea id="revText" rows="3"></textarea>
+      <label>Star (1-5)</label>
+      <select id="revStar">
+        <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+      </select>
+      <label>Your thoughts</label>
+      <textarea id="revThoughts" rows="2"></textarea>
+      <button class="btn" id="submitReview">Submit</button>
+    </div>
+  </section>
+
+  <section id="book" style="margin-top:28px">
+    <h2>Book a Service</h2>
+    <div style="max-width:720px" class="card">
+      <label>Select service</label>
+      <select id="bookService">
+        <option>Sofa Cleaning</option>
+        <option>Carpet Cleaning</option>
+        <option>Nano Coating</option>
+        <option>Glass Coating</option>
+        <option>Curtain Cleaning</option>
+        <option>Steam Curtain Cleaning</option>
+      </select>
+      <label>Select date</label>
+      <input type="date" id="bookDate" />
+      <label>Time (optional)</label>
+      <input type="time" id="bookTime" />
+      <label>Notes</label>
+      <textarea id="bookNotes"></textarea>
+      <button class="btn" id="confirmBooking">Confirm Booking</button>
+      <div id="bookMsg" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="about" style="margin-top:28px">
+    <h2>About</h2>
+    <div class="card">
+      <p>Mahadev Fabric Care is dedicated to bringing life back to your fabrics using industry-leading techniques, safe chemicals and experienced technicians. We offer sofa, carpet, curtain cleaning and premium coatings to protect your furniture.</p>
+      <p>Watch our work on our YouTube channel (compulsory): <a href="https://youtu.be/qaJcGdw4wcM?si=cyL_ldBYyXHlffAU" target="_blank">https://youtu.be/qaJcGdw4wcM?si=cyL_ldBYyXHlffAU</a></p>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:28px">
+    <h2>Contact</h2>
+    <div class="card" style="max-width:720px">
+      <p><strong>WhatsApp (only):</strong> <a href="https://wa.me/919820399529" target="_blank">9820399529</a></p>
+      <p><strong>Email:</strong> <a href="mailto:mahadevfabriccare@gmail.com">mahadevfabriccare@gmail.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating WhatsApp and Quote -->
+<a class="whatsapp-float" href="https://wa.me/919820399529" target="_blank" title="Chat on WhatsApp">WA</a>
+<a class="quote-btn" id="quoteMail" href="mailto:mahadevfabriccare@gmail.com?subject=Request%20for%20Quotation">Request Quote</a>
+
+<!-- decorative corner rotating services -->
+<div class="corner-deco" aria-hidden="true" id="cornerDeco">
+  <div class="deco-item">Sofa Cleaning</div>
+  <div class="deco-item">Carpet Cleaning</div>
+  <div class="deco-item">Nano Coating</div>
+  <div class="deco-item">Glass Coating</div>
+  <div class="deco-item">Curtain Cleaning</div>
+  <div class="deco-item">Steam Curtain Cleaning</div>
+</div>
+
+<!-- modal for service details and quote -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle">Service</h3>
+      <div class="close" id="closeModal">✕</div>
+    </div>
+    <div id="modalBody">
+      <p class="tiny">Full description will appear here.</p>
+      <div style="margin-top:12px">
+        <strong>What's included</strong>
+        <ul id="modalList"></ul>
+      </div>
+      <div style="margin-top:12px">
+        <strong>Estimated price</strong>
+        <div id="modalPrice">Depends on size</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const services = {
+    "Sofa Cleaning":{
+      desc: "Deep cleaning of sofas using hot water extraction, safe detergents, stain removal and deodorizing.",
+      list:["Pre-inspection","Vacuum & dust removal","Stain treatment","Deep steam extraction","Sanitization & deodorize"],
+      price: "Starting ₹499 per seat"
+    },
+    "Carpet Cleaning":{
+      desc:"Complete carpet cleaning that removes embedded dirt, allergens and stains with professional machines.",
+      list:["Pre-vacuum","Spot treatment","Hot water extraction","Groom & dry"],
+      price:"Starting ₹29 / sq.ft"
+    },
+    "Nano Coating":{
+      desc:"Nano coating to make fabrics water and stain resistant for long-lasting protection.",
+      list:["Surface cleaning","Nano coating application","Curing & inspection"],
+      price:"Starting ₹1999"
+    },
+    "Glass Coating":{
+      desc:"Protective coating for glass to reduce stains and make cleaning easier.",
+      list:["Glass cleaning","Coating application","Polish & finish"],
+      price:"Quoted per panel"
+    },
+    "Curtain Cleaning":{
+      desc:"Hand or machine curtain cleaning depending on fabric; includes de-dusting & stain removal.",
+      list:["Dust removal","Wet cleaning or steam","Iron/press if requested"],
+      price:"Starting ₹199 per meter"
+    },
+    "Steam Curtain Cleaning":{
+      desc:"On-site steam cleaning for curtains to sanitize and refresh without full removal.",
+      list:["On-site steam","Spot treatment","Dry & brush"],
+      price:"Starting ₹149 per window"
+    }
+  };
+
+  // modal logic
+  document.querySelectorAll('.service').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const s = el.dataset.service;
+      openServiceModal(s);
+    });
+  });
+  const modal = document.getElementById('modal');
+  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+  function openServiceModal(name){
+    const data = services[name];
+    document.getElementById('modalTitle').innerText = name;
+    document.getElementById('modalBody').querySelector('.tiny').innerText = data.desc;
+    const list = document.getElementById('modalList'); list.innerHTML = '';
+    data.list.forEach(i=>{ const li=document.createElement('li'); li.innerText=i; list.appendChild(li) });
+    document.getElementById('modalPrice').innerText = data.price;
+    modal.classList.add('show');
+  }
+
+  // corner deco rotating every 3 seconds and visible for 3 seconds (fade in/out)
+  const decoEls = Array.from(document.querySelectorAll('.deco-item'));
+  let idx = 0;
+  function showDeco(){
+    decoEls.forEach((el,i)=>{el.style.opacity=0;el.style.transform='translateX(8px)'});
+    const el = decoEls[idx];
+    el.style.opacity=1;el.style.transform='translateX(0px)';
+    idx = (idx+1)%decoEls.length;
+    // hide after 3s (we'll let rotation handle)
+    setTimeout(()=>{ el.style.opacity=0; el.style.transform='translateX(8px)' }, 3000);
+  }
+  showDeco();
+  setInterval(showDeco, 3500);
+
+  // reviews logic (stored in localStorage)
+  function loadReviews(){
+    const rev = JSON.parse(localStorage.getItem('mfc_reviews') || '[]');
+    const cont = document.getElementById('reviewsContainer'); cont.innerHTML='';
+    if(rev.length===0) cont.innerHTML='<div class="tiny">No reviews yet — be the first!</div>';
+    rev.forEach(r=>{
+      const d = document.createElement('div'); d.className='review-card';
+      d.innerHTML = `<strong>${escapeHtml(r.name)}</strong> <span class="tiny"> - ${escapeHtml(r.date)}</span><div>${escapeHtml(r.text)}</div>
+        <div>Stars: ${'★'.repeat(r.star)}</div>
+        <div class="tiny"><em>Thoughts:</em> ${escapeHtml(r.thoughts)}</div>`;
+      cont.appendChild(d);
+    });
+  }
+  loadReviews();
+  document.getElementById('submitReview').addEventListener('click',()=>{
+    const name=document.getElementById('revName').value||'Anonymous';
+    const text=document.getElementById('revText').value||'';
+    const star=parseInt(document.getElementById('revStar').value||'5',10);
+    const thoughts=document.getElementById('revThoughts').value||'';
+    const rev = JSON.parse(localStorage.getItem('mfc_reviews') || '[]');
+    rev.unshift({name,text,star,thoughts,date:new Date().toLocaleString()});
+    localStorage.setItem('mfc_reviews', JSON.stringify(rev));
+    loadReviews();
+    document.getElementById('revName').value='';document.getElementById('revText').value='';document.getElementById('revThoughts').value='';
+  });
+
+  // simple account system (localStorage) - NOT secure, demo only
+  function getUsers(){ return JSON.parse(localStorage.getItem('mfc_users')||'{}') }
+  function saveUsers(u){ localStorage.setItem('mfc_users', JSON.stringify(u)) }
+  function setCurrent(email){ localStorage.setItem('mfc_current', email) }
+  function getCurrent(){ return localStorage.getItem('mfc_current') }
+  function updateDashboard(){
+    const cur = getCurrent();
+    if(!cur){ document.getElementById('dashboard').style.display='none'; document.getElementById('authForms').style.display='block'; return; }
+    const users = getUsers();
+    const user = users[cur];
+    document.getElementById('authForms').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+    document.getElementById('uEmail').innerText = cur;
+    const repEl = document.getElementById('userReports');
+    if(user.bookings && user.bookings.length){
+      repEl.innerHTML = '<ul>' + user.bookings.map(b=>`<li>${escapeHtml(b.service)} on ${escapeHtml(b.date)} ${b.time?('@ '+escapeHtml(b.time)):''} — ₹${b.charge||0}</li>`).join('') + '</ul>';
+    } else repEl.innerHTML = '<div class="tiny">No bookings yet.</div>';
+    const amount = user.bookings?user.bookings.reduce((s,b)=>s+(b.charge||0),0):0;
+    document.getElementById('userAmount').innerText = '₹' + amount;
+  }
+  updateDashboard();
+
+  document.getElementById('registerBtn').addEventListener('click',()=>{
+    const em=document.getElementById('regEmail').value.trim();
+    const pw=document.getElementById('regPass').value;
+    if(!em || !pw){ alert('Provide email & password'); return; }
+    const users = getUsers();
+    if(users[em]){ alert('Account exists, please login'); return; }
+    users[em] = {pass:pw,bookings:[]};
+    saveUsers(users);
+    setCurrent(em);
+    updateDashboard();
+    alert('Account created and logged in');
+  });
+  document.getElementById('loginBtn').addEventListener('click',()=>{
+    const em=document.getElementById('loginEmail').value.trim();
+    const pw=document.getElementById('loginPass').value;
+    const users = getUsers();
+    if(!users[em] || users[em].pass !== pw){ alert('Invalid credentials'); return; }
+    setCurrent(em);
+    updateDashboard();
+    alert('Logged in');
+  });
+  document.getElementById('logoutBtn').addEventListener('click',()=>{
+    setCurrent('');
+    updateDashboard();
+    alert('Logged out');
+  });
+
+  // booking logic
+  document.getElementById('confirmBooking').addEventListener('click',()=>{
+    const svc = document.getElementById('bookService').value;
+    const date = document.getElementById('bookDate').value;
+    const time = document.getElementById('bookTime').value;
+    const notes = document.getElementById('bookNotes').value;
+    if(!date){ document.getElementById('bookMsg').innerText='Please select a date'; return; }
+    // charge estimate (demo)
+    let charge = 0;
+    if(svc.includes('Sofa')) charge = 499;
+    else if(svc.includes('Carpet')) charge = 1200;
+    else if(svc.includes('Nano')) charge = 1999;
+    else if(svc.includes('Glass')) charge = 999;
+    else if(svc.includes('Curtain')) charge = 299;
+    else charge = 499;
+    const current = getCurrent();
+    if(!current){ document.getElementById('bookMsg').innerHTML='Please create an account or login to save booking. <a href="#home">Go to account</a>'; return; }
+    const users = getUsers();
+    users[current].bookings = users[current].bookings || [];
+    users[current].bookings.push({service:svc,date:date,time:time,notes:notes,charge:charge,created:new Date().toLocaleString()});
+    saveUsers(users);
+    updateDashboard();
+    document.getElementById('bookMsg').innerText = 'Booking saved to your account. Estimated charge: ₹' + charge;
+  });
+
+  // quote modal open
+  document.getElementById('openQuote').addEventListener('click', ()=> window.location.href = 'mailto:mahadevfabriccare@gmail.com?subject=Request%20for%20Quote');
+  // utility escape
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]}) }
+
+})();
+</script>
+
+<!-- jsPDF for client-side PDF invoice generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// Client-side invoice generator using jsPDF
+const { jsPDF } = window.jspdf || {};
+
+function generateQRDataURL(text) {
+  // create a small canvas and draw the text (acts as a QR-like placeholder)
+  const c = document.createElement('canvas');
+  c.width = 220; c.height = 220;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle = '#000'; ctx.font = '12px Arial';
+  wrapText(ctx, text, 10, 20, 200, 14);
+  return c.toDataURL('image/png');
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '';
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + words[n] + ' ';
+    const metrics = ctx.measureText(testLine);
+    const testWidth = metrics.width;
+    if (testWidth > maxWidth && n > 0) {
+      ctx.fillText(line, x, y);
+      line = words[n] + ' ';
+      y += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, y);
+  return y;
+}
+
+// Generate invoice PDF for a booking object
+function generateInvoicePDF(booking, userEmail, invoiceNo) {
+  if(!jsPDF) { alert('jsPDF not loaded'); return; }
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const margin = 40;
+  const width = doc.internal.pageSize.getWidth();
+
+  // White background
+  doc.setFillColor(255,255,255);
+  doc.rect(0,0, doc.internal.pageSize.getWidth(), doc.internal.pageSize.getHeight(), 'F');
+
+  // Header - yellow accent
+  doc.setFillColor(255,235,59);
+  doc.rect(margin, margin, width - margin*2, 60, 'F');
+  doc.setTextColor(0,0,0);
+  doc.setFontSize(20);
+  doc.setFont(undefined, 'bold');
+  doc.text('Mahadev Fabric Care', margin+12, margin+38);
+
+  // Logo box (MFC)
+  doc.setFillColor(0,0,0);
+  doc.rect(width - margin - 110, margin + 6, 90, 48, 'F');
+  doc.setTextColor(255,235,59); doc.setFontSize(16);
+  doc.text('MFC', width - margin - 75, margin + 38);
+
+  // Invoice meta
+  doc.setTextColor(0,0,0); doc.setFontSize(11);
+  doc.setFont(undefined,'normal');
+  doc.text('Invoice No: ' + invoiceNo, margin, margin + 100);
+  doc.text('Date: ' + (new Date().toLocaleDateString()), margin, margin + 118);
+  doc.text('Billed To: ' + (userEmail || 'Customer'), margin, margin + 136);
+
+  // Booking details table header
+  const tableTop = margin + 170;
+  doc.setFontSize(12); doc.setFont(undefined,'bold');
+  doc.text('Description', margin, tableTop);
+  doc.text('Qty', margin + 300, tableTop);
+  doc.text('Rate', margin + 370, tableTop);
+  doc.text('Amount', margin + 460, tableTop);
+  doc.setLineWidth(0.5);
+  doc.line(margin, tableTop + 4, width - margin, tableTop + 4);
+
+  // One-line breakdown rows (we support multiple items if provided)
+  doc.setFont(undefined,'normal');
+  let y = tableTop + 24;
+  const items = [];
+  // If booking may contain breakdown, else use one line from booking
+  if(Array.isArray(booking.items) && booking.items.length) {
+    booking.items.forEach(it => items.push(it));
+  } else {
+    // derive qty/rate from booking if present; default qty 1
+    const qty = booking.qty || 1;
+    const rate = booking.charge || 0;
+    items.push({description: booking.service || 'Service', qty: qty, rate: rate, amount: qty * rate});
+  }
+
+  let subtotal = 0;
+  items.forEach(it => {
+    doc.text(it.description, margin, y);
+    doc.text(String(it.qty), margin + 300, y);
+    doc.text('₹' + Number(it.rate).toFixed(2), margin + 370, y);
+    doc.text('₹' + Number(it.amount).toFixed(2), margin + 460, y);
+    y += 18;
+    subtotal += Number(it.amount);
+  });
+
+  // totals
+  doc.setLineWidth(0.3);
+  doc.line(margin, y + 6, width - margin, y + 6);
+  y += 24;
+  doc.setFont(undefined,'bold');
+  doc.text('Subtotal', margin + 350, y);
+  doc.text('₹' + subtotal.toFixed(2), margin + 460, y);
+  y += 18;
+  // GST excluded as per request
+  doc.text('GST', margin + 350, y);
+  doc.text('N/A', margin + 460, y);
+  y += 18;
+  doc.text('Total', margin + 350, y);
+  doc.text('₹' + subtotal.toFixed(2), margin + 460, y);
+
+  // Notes & Booking meta
+  y += 30;
+  doc.setFontSize(10);
+  doc.setFont(undefined,'normal');
+  doc.text('Service Date: ' + (booking.date || '' ) + (booking.time?(' @ '+booking.time):''), margin, y);
+  y += 16;
+  if(booking.notes) {
+    doc.text('Notes: ' + booking.notes, margin, y);
+    y += 16;
+  }
+
+  // QR placeholder (encodes payment instruction)
+  const qrText = 'Pay to Mahadev Fabric Care - Phone/UPI: 9820399529 - Amount: ₹' + subtotal.toFixed(2);
+  const qrData = generateQRDataURL(qrText);
+  // add image
+  doc.addImage(qrData, 'PNG', width - margin - 140, y - 10, 120, 120);
+
+  // Footer contact
+  doc.setFontSize(10);
+  doc.text('Contact: WhatsApp 9820399529 | Email: mahadevfabriccare@gmail.com', margin, doc.internal.pageSize.getHeight() - 40);
+
+  // Save
+  const fileName = 'Invoice_' + invoiceNo + '.pdf';
+  doc.save(fileName);
+}
+
+// Utility to attach download buttons next to bookings in the dashboard (called after updateDashboard)
+function attachInvoiceButtons() {
+  const listEls = document.querySelectorAll('.booking-invoice-btn');
+  if(listEls.length) return; // already attached
+  const listItems = document.querySelectorAll('#userReports ul li');
+  listItems.forEach((li, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn booking-invoice-btn';
+    btn.style.marginLeft = '8px';
+    btn.textContent = 'Download Invoice';
+    btn.addEventListener('click', function(){
+      const users = JSON.parse(localStorage.getItem('mfc_users') || '{}');
+      const cur = localStorage.getItem('mfc_current');
+      if(!cur) { alert('Please login to download invoice'); return; }
+      const booking = users[cur].bookings[idx];
+      const invNo = (new Date().getFullYear()) + '-' + cur.replace(/[^a-z0-9]/gi,'').slice(0,6) + '-' + (idx+1);
+      generateInvoicePDF(booking, cur, invNo);
+    });
+    li.appendChild(btn);
+  });
+}
+
+// Hook into booking dashboard updates by polling for changes (simple approach)
+let invoiceAttachInterval = setInterval(()=>{
+  if(document.querySelector('#userReports ul')) {
+    attachInvoiceButtons();
+    clearInterval(invoiceAttachInterval);
+  }
+}, 800);
+
+</script>
+
+
+<script>
+// URL for uploaded QR image (provided by user). The runtime will map "sandbox:" paths to actual URLs.
+const UPLOAD_QR_URL = "sandbox:/mnt/data/WhatsApp Image 2025-11-23 at 13.13.43.jpeg";
+
+// Helper to add branded QR block HTML (used in booking confirmation and invoice preview)
+function createBrandedQRBlock(amountText){
+  const wrap = document.createElement('div');
+  wrap.style.display='flex';
+  wrap.style.alignItems='center';
+  wrap.style.gap='12px';
+  wrap.style.marginTop='12px';
+  const img = document.createElement('img');
+  img.src = UPLOAD_QR_URL;
+  img.alt = 'UPI QR';
+  img.style.width='140px';
+  img.style.height='140px';
+  img.style.borderRadius='8px';
+  img.style.boxShadow='0 6px 18px rgba(0,0,0,0.08)';
+  const info = document.createElement('div');
+  info.innerHTML = `<div style="font-weight:800">Mahadev Fabric Care</div>
+                    <div style="margin-top:6px">Scan & Pay — Invoice Total: <strong>${amountText}</strong></div>
+                    <div style="margin-top:6px;font-size:13px">WhatsApp: 9820399529</div>`;
+  wrap.appendChild(img);
+  wrap.appendChild(info);
+  return wrap;
+}
+
+// Overwrite previous generateInvoicePDF to embed the uploaded QR (auto-fill amount via text shown near QR)
+// This function assumes jsPDF is available (loaded earlier in the page).
+function generateInvoicePDF(booking, userEmail, invoiceNo) {
+  if(!window.jspdf || !window.jspdf.jsPDF){ alert('jsPDF not loaded'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const margin = 40;
+  const width = doc.internal.pageSize.getWidth();
+
+  // white background
+  doc.setFillColor(255,255,255);
+  doc.rect(0,0, doc.internal.pageSize.getWidth(), doc.internal.pageSize.getHeight(), 'F');
+
+  // Header yellow accent
+  doc.setFillColor(255,235,59);
+  doc.rect(margin, margin, width - margin*2, 60, 'F');
+  doc.setTextColor(0,0,0);
+  doc.setFontSize(20);
+  doc.setFont(undefined, 'bold');
+  doc.text('Mahadev Fabric Care', margin+12, margin+38);
+
+  // Logo box
+  doc.setFillColor(0,0,0);
+  doc.rect(width - margin - 110, margin + 6, 90, 48, 'F');
+  doc.setTextColor(255,235,59); doc.setFontSize(16);
+  doc.text('MFC', width - margin - 75, margin + 38);
+
+  // Invoice meta
+  doc.setTextColor(0,0,0); doc.setFontSize(11);
+  doc.setFont(undefined,'normal');
+  doc.text('Invoice No: ' + invoiceNo, margin, margin + 100);
+  doc.text('Date: ' + (new Date().toLocaleDateString()), margin, margin + 118);
+  doc.text('Billed To: ' + (userEmail || 'Customer'), margin, margin + 136);
+
+  // Table header
+  const tableTop = margin + 170;
+  doc.setFontSize(12); doc.setFont(undefined,'bold');
+  doc.text('Description', margin, tableTop);
+  doc.text('Qty', margin + 300, tableTop);
+  doc.text('Rate', margin + 370, tableTop);
+  doc.text('Amount', margin + 460, tableTop);
+  doc.setLineWidth(0.5);
+  doc.line(margin, tableTop + 4, width - margin, tableTop + 4);
+
+  // Items
+  doc.setFont(undefined,'normal');
+  let y = tableTop + 24;
+  const items = [];
+  if(Array.isArray(booking.items) && booking.items.length) {
+    booking.items.forEach(it => items.push(it));
+  } else {
+    const qty = booking.qty || 1;
+    const rate = booking.charge || 0;
+    items.push({description: booking.service || 'Service', qty: qty, rate: rate, amount: qty * rate});
+  }
+
+  let subtotal = 0;
+  items.forEach(it => {
+    doc.text(it.description, margin, y);
+    doc.text(String(it.qty), margin + 300, y);
+    doc.text('₹' + Number(it.rate).toFixed(2), margin + 370, y);
+    doc.text('₹' + Number(it.amount).toFixed(2), margin + 460, y);
+    y += 18;
+    subtotal += Number(it.amount);
+  });
+
+  // totals
+  doc.setLineWidth(0.3);
+  doc.line(margin, y + 6, width - margin, y + 6);
+  y += 24;
+  doc.setFont(undefined,'bold');
+  doc.text('Subtotal', margin + 350, y);
+  doc.text('₹' + subtotal.toFixed(2), margin + 460, y);
+  y += 18;
+  doc.text('GST', margin + 350, y);
+  doc.text('N/A', margin + 460, y);
+  y += 18;
+  doc.text('Total', margin + 350, y);
+  doc.text('₹' + subtotal.toFixed(2), margin + 460, y);
+
+  // booking meta
+  y += 30;
+  doc.setFontSize(10);
+  doc.setFont(undefined,'normal');
+  doc.text('Service Date: ' + (booking.date || '' ) + (booking.time?(' @ '+booking.time):''), margin, y);
+  y += 16;
+  if(booking.notes) { doc.text('Notes: ' + booking.notes, margin, y); y += 16; }
+
+  // Add branded QR image to the PDF. We'll load the image from UPLOAD_QR_URL.
+  const qrImg = new Image();
+  qrImg.crossOrigin = 'anonymous';
+  qrImg.onload = function(){
+    // place QR at the right side below totals
+    const qrWidth = 120;
+    const qrHeight = 120;
+    const qrX = width - margin - qrWidth;
+    const qrY = y - 10;
+    try {
+      doc.addImage(qrImg, 'JPEG', qrX, qrY, qrWidth, qrHeight);
+    } catch(e){
+      try { doc.addImage(qrImg, 'PNG', qrX, qrY, qrWidth, qrHeight); } catch(e2){ /* ignore */ }
+    }
+    // add branding text next to QR
+    doc.setFontSize(10);
+    doc.text('Scan & Pay — Invoice Total: ₹' + subtotal.toFixed(2), margin + 10, qrY + 24);
+    doc.text('Mahadev Fabric Care', margin + 10, qrY + 42);
+    doc.text('WhatsApp: 9820399529', margin + 10, qrY + 60);
+
+    // Footer contact
+    doc.setFontSize(10);
+    doc.text('Contact: WhatsApp 9820399529 | Email: mahadevfabriccare@gmail.com', margin, doc.internal.pageSize.getHeight() - 40);
+
+    const fileName = 'Invoice_' + invoiceNo + '.pdf';
+    doc.save(fileName);
+  };
+  // set src last to start loading
+  qrImg.src = UPLOAD_QR_URL;
+}
+
+// Show QR in booking confirmation area and auto-fill amount
+(function(){
+  const orig = document.getElementById('confirmBooking');
+  if(orig){
+    orig.addEventListener('click', function(){
+      // run after existing booking logic (small delay)
+      setTimeout(()=>{
+        const msgBox = document.getElementById('bookMsg');
+        if(!msgBox) return;
+        // create or replace qr area
+        let area = document.getElementById('bookingQRArea');
+        if(!area){
+          area = document.createElement('div');
+          area.id = 'bookingQRArea';
+          area.style.marginTop = '12px';
+          area.style.padding = '12px';
+          area.style.border = '1px solid rgba(0,0,0,0.06)';
+          area.style.borderRadius = '8px';
+          msgBox.parentNode.appendChild(area);
+        }
+        // compute amount from last booking if available
+        const users = JSON.parse(localStorage.getItem('mfc_users') || '{}');
+        const cur = localStorage.getItem('mfc_current');
+        let amountText = '₹0';
+        if(cur && users[cur] && users[cur].bookings && users[cur].bookings.length){
+          const b = users[cur].bookings[users[cur].bookings.length - 1];
+          amountText = '₹' + (b.charge || 0);
+        }
+        // clear and attach branded QR block
+        area.innerHTML = '';
+        const block = createBrandedQRBlock(amountText);
+        area.appendChild(block);
+      }, 600);
+    });
+  }
+})();
+
+// expose generateInvoicePDF to global so buttons can call it
+window.generateInvoicePDF = generateInvoicePDF;
+</script>
+
+</body>
+</html>

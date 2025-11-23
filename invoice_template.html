@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Invoice Template - Mahadev Fabric Care</title></head><body style="font-family:Arial,Helvetica,sans-serif;background:#fff;color:#000;padding:20px;">
+<div style="max-width:800px;margin:0 auto;border:1px solid #eee;padding:18px;border-radius:8px;">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <h2 style="margin:0;color:#000">Mahadev Fabric Care</h2>
+      <div>WhatsApp: 9820399529</div>
+      <div>Email: mahadevfabriccare@gmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div style="width:84px;height:48px;background:#000;color:#ffeb3b;display:grid;place-items:center;border-radius:6px;font-weight:800">MFC</div>
+    </div>
+  </div>
+  <hr/>
+  <div style="display:flex;justify-content:space-between">
+    <div>
+      <div><strong>Invoice No:</strong> DEMO-001</div>
+      <div><strong>Billed To:</strong> demo@example.com</div>
+    </div>
+    <div>
+      <div><strong>Date:</strong> 2025-11-23</div>
+      <div><strong>Service Date:</strong> 2025-11-30</div>
+    </div>
+  </div>
+  <table style="width:100%;margin-top:12px;border-collapse:collapse">
+    <thead>
+      <tr style="background:#fff7c2">
+        <th style="text-align:left;padding:8px;border:1px solid #eee">Description</th>
+        <th style="padding:8px;border:1px solid #eee">Qty</th>
+        <th style="padding:8px;border:1px solid #eee">Rate</th>
+        <th style="padding:8px;border:1px solid #eee">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:8px;border:1px solid #eee">Sofa Cleaning</td><td style="padding:8px;border:1px solid #eee">3</td><td style="padding:8px;border:1px solid #eee">₹499</td><td style="padding:8px;border:1px solid #eee">₹1497</td></tr>
+    </tbody>
+  </table>
+  <div style="text-align:right;margin-top:10px"><strong>Subtotal:</strong> ₹1497</div>
+  <div style="text-align:right"><strong>GST:</strong> N/A</div>
+  <div style="text-align:right;font-size:18px;font-weight:800">Total: ₹1497</div>
+  <div style="margin-top:18px;display:flex;gap:18px;align-items:center">
+    <div id="qrSample"><img alt="QR" src="" style="width:120px;height:120px;border:1px solid #ddd"/></div>
+    <div>
+      <div><strong>Notes:</strong> Thank you for choosing Mahadev Fabric Care.</div>
+    </div>
+  </div>
+  <div style="margin-top:18px">
+    <button id="genDemo" style="background:#000;color:#ffeb3b;padding:10px 12px;border-radius:8px;border:none;font-weight:700">Download PDF Invoice (Demo)</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const { jsPDF } = window.jspdf || {};
+
+function generateQRDataURL(text) {
+  const c = document.createElement('canvas');
+  c.width = 220; c.height = 220;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle = '#000'; ctx.font = '12px Arial';
+  ctx.fillText(text, 10, 20);
+  return c.toDataURL('image/png');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const UPLOAD_QR_URL = "sandbox:/mnt/data/WhatsApp Image 2025-11-23 at 13.13.43.jpeg";
+  const qr = UPLOAD_QR_URL;
+  document.querySelector('#qrSample img').src = UPLOAD_QR_URL;
+  document.getElementById('genDemo').addEventListener('click', ()=>{
+    const doc = new jsPDF({unit:'pt',format:'a4'});
+    doc.setFontSize(14);
+    doc.text('Mahadev Fabric Care', 40, 60);
+    doc.setFontSize(10);
+    doc.text('WhatsApp: 9820399529', 40, 80);
+    doc.text('Email: mahadevfabriccare@gmail.com', 40, 96);
+    // simple table
+    doc.text('Invoice No: DEMO-001', 40, 130);
+    doc.text('Billed To: demo@example.com', 40, 146);
+    doc.text('Date: ' + new Date().toLocaleDateString(), 40, 162);
+    doc.text('Description', 40, 200);
+    doc.text('Qty', 320, 200);
+    doc.text('Rate', 380, 200);
+    doc.text('Amount', 460, 200);
+    doc.text('Sofa Cleaning', 40, 220);
+    doc.text('3', 320, 220);
+    doc.text('₹499', 380, 220);
+    doc.text('₹1497', 460, 220);
+    doc.text('Subtotal: ₹1497', 380, 260);
+    doc.text('GST: N/A', 380, 276);
+    doc.text('Total: ₹1497', 380, 292);
+    // add qr
+    const img = new Image(); img.crossOrigin='anonymous'; img.onload = function(){ try{ doc.addImage(img, 'PNG', 40, 320, 120, 120); }catch(e){} doc.save('Invoice_DEMO-001.pdf'); }; img.src = UPLOAD_QR_URL;
+  });
+});
+</script>
+</body></html>
