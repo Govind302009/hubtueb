@@ -359,32 +359,32 @@
     "Sofa Cleaning":{
       desc: "Deep cleaning of sofas using hot water extraction, safe detergents, stain removal and deodorizing.",
       list:["Pre-inspection","Vacuum & dust removal","Stain treatment","Deep steam extraction","Sanitization & deodorize"],
-      price: "Starting ₹499 per seat"
+      
     },
     "Carpet Cleaning":{
       desc:"Complete carpet cleaning that removes embedded dirt, allergens and stains with professional machines.",
       list:["Pre-vacuum","Spot treatment","Hot water extraction","Groom & dry"],
-      price:"Starting ₹29 / sq.ft"
+      
     },
     "Nano Coating":{
       desc:"Nano coating to make fabrics water and stain resistant for long-lasting protection.",
       list:["Surface cleaning","Nano coating application","Curing & inspection"],
-      price:"Starting ₹1999"
+      
     },
     "Glass Coating":{
       desc:"Protective coating for glass to reduce stains and make cleaning easier.",
       list:["Glass cleaning","Coating application","Polish & finish"],
-      price:"Quoted per panel"
+      
     },
     "Curtain Cleaning":{
       desc:"Hand or machine curtain cleaning depending on fabric; includes de-dusting & stain removal.",
       list:["Dust removal","Wet cleaning or steam","Iron/press if requested"],
-      price:"Starting ₹199 per meter"
+      
     },
     "Steam Curtain Cleaning":{
       desc:"On-site steam cleaning for curtains to sanitize and refresh without full removal.",
       list:["On-site steam","Spot treatment","Dry & brush"],
-      price:"Starting ₹149 per window"
+      
     }
   };
 
@@ -505,12 +505,12 @@
     if(!date){ document.getElementById('bookMsg').innerText='Please select a date'; return; }
     // charge estimate (demo)
     let charge = 0;
-    if(svc.includes('Sofa')) charge = 499;
-    else if(svc.includes('Carpet')) charge = 1200;
-    else if(svc.includes('Nano')) charge = 1999;
-    else if(svc.includes('Glass')) charge = 999;
-    else if(svc.includes('Curtain')) charge = 299;
-    else charge = 499;
+    if(svc.includes('Sofa'))
+    else if(svc.includes('Carpet')) 
+    else if(svc.includes('Nano')) 
+    else if(svc.includes('Glass')) 
+    else if(svc.includes('Curtain')) 
+    
     const current = getCurrent();
     if(!current){ document.getElementById('bookMsg').innerHTML='Please create an account or login to save booking. <a href="#home">Go to account</a>'; return; }
     const users = getUsers();
